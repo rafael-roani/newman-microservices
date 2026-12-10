@@ -2,6 +2,17 @@
   "name": "newman-microservices",
   "version": "0.1.0",
   "description": "Skills, agents and commands inspired by 'Building Microservices' (2nd ed., Sam Newman), applied to Java + Spring Boot: a modular monolith with Spring Modulith ready to extract microservices, Eureka for discovery and Spring Cloud Gateway at the edge.",
-  "author": { "name": "Rafael" },
-  "keywords": ["microservices", "spring-boot", "spring-modulith", "eureka", "spring-cloud-gateway", "ddd"]
+  "author": {
+    "name": "Rafael"
+  },
+  "keywords": [
+    "microservices",
+    "spring-boot",
+    "spring-modulith",
+    "eureka",
+    "spring-cloud-gateway",
+    "ddd"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/rafael-roani/newman-microservices"
 }

@@ -138,3 +138,7 @@ All names start with `ms-` so they do not collide with commands from other plugi
 - Eureka does discovery; the gateway is Spring Cloud Gateway. On Kubernetes, native discovery may make Eureka unnecessary.
 - From Spring Cloud 2025.0, the gateway uses `spring-cloud-starter-gateway-server-webflux` (or `-webmvc`) and properties under `spring.cloud.gateway.server.webflux.*`.
 - Check compatible versions of Spring Boot, Spring Cloud and Spring Modulith before generating code.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The license covers the text and code in this repository, not the book it refers to.
