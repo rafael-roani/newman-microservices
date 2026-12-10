@@ -1,0 +1,7 @@
+{
+  "name": "newman-microservices",
+  "version": "0.1.0",
+  "description": "Skills, agentes e comandos inspirados em 'Building Microservices' (2a ed., Sam Newman), aplicados a Java + Spring Boot: monolito modular com Spring Modulith pronto para extrair microsservicos, Eureka para descoberta e Spring Cloud Gateway na borda.",
+  "author": { "name": "Rafael" },
+  "keywords": ["microservices", "spring-boot", "spring-modulith", "eureka", "spring-cloud-gateway", "ddd"]
+}

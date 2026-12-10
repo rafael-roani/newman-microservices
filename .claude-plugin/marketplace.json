@@ -1,0 +1,7 @@
+{
+  "name": "newman-microservices",
+  "owner": { "name": "Rafael" },
+  "plugins": [
+    { "name": "newman-microservices", "source": "./", "description": "Skills, agentes e comandos de microsservicos (Sam Newman) para Java + Spring" }
+  ]
+}
