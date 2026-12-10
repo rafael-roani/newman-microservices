@@ -1,7 +1,14 @@
 {
   "name": "newman-microservices",
-  "owner": { "name": "Rafael" },
+  "description": "Microservices guidance from Building Microservices (Sam Newman) for Java + Spring Boot",
+  "owner": {
+    "name": "Rafael"
+  },
   "plugins": [
-    { "name": "newman-microservices", "source": "./", "description": "Skills, agentes e comandos de microsservicos (Sam Newman) para Java + Spring" }
+    {
+      "name": "newman-microservices",
+      "source": "./",
+      "description": "Skills, agentes e comandos de microsservicos (Sam Newman) para Java + Spring"
+    }
   ]
 }
