@@ -1,33 +1,33 @@
 ---
 name: ms-build-pipeline
-description: "Configura integracao continua e pipeline de entrega para o monolito modular e para servicos extraidos: trunk-based, um artefato por build promovido entre ambientes, estrategia de repositorio (monorepo x multirepo) e builds por modulo. Use sempre que o usuario configurar CI/CD, GitHub Actions/GitLab CI, estrategia de branches, Maven/Gradle multi-modulo ou repositorios."
+description: "Sets up continuous integration and a delivery pipeline for the modular monolith and for extracted services: trunk-based development, one artifact per build promoted across environments, repository strategy (monorepo vs multirepo) and per-module builds. Use whenever the user configures CI/CD, GitHub Actions/GitLab CI, branching strategy, multi-module Maven/Gradle or repositories."
 ---
 
-# Build, CI e pipeline
+# Build, CI and pipeline
 
-Base: cap. 7 (p. 250-275): CI de verdade, modelos de branch, pipelines e entrega continua, criacao de artefatos e mapeamento de codigo para builds (repo gigante, um repo por servico, monorepo).
+Base: ch. 7 (p. 250-275): real CI, branching models, pipelines and continuous delivery, artifact creation, and mapping code to builds (giant repo, one repo per service, monorepo).
 
-## CI de verdade
-- Integre na branch principal pelo menos diariamente; branches curtas (horas/1-2 dias).
-- Build quebrado e prioridade numero um.
-- Suite de testes rapida o bastante para rodar a cada push.
+## Real CI
+- Integrate into the main branch at least daily; short-lived branches (hours to 1-2 days).
+- A broken build is priority number one.
+- A test suite fast enough to run on every push.
 
-## Artefato unico
-Construa **uma vez** (jar/imagem com tag do commit) e promova o mesmo artefato por todos os ambientes. Configuracao por ambiente fica fora do artefato (variaveis, config server, secrets).
+## Single artifact
+Build **once** (jar/image tagged with the commit) and promote the same artifact through all environments. Per-environment configuration stays out of the artifact (variables, config server, secrets).
 
-## Pipeline sugerido
-1. Compilar + testes unitarios + `ApplicationModules.verify()`
-2. Testes de modulo/servico (Testcontainers)
-3. Verificacao de contratos (OpenAPI diff, testes de contrato)
-4. Analise de seguranca de dependencias e da imagem
-5. Construir imagem e publicar
-6. Deploy em staging + smoke tests
-7. Deploy em producao (progressivo: `ms-progressive-delivery`)
+## Suggested pipeline
+1. Compile + unit tests + `ApplicationModules.verify()`
+2. Module/service tests (Testcontainers)
+3. Contract verification (OpenAPI diff, contract tests)
+4. Dependency and image security analysis
+5. Build image and publish
+6. Deploy to staging + smoke tests
+7. Deploy to production (progressive: `ms-progressive-delivery`)
 
-## Repositorio
-- Fase monolito modular: **monorepo** natural (um build Gradle/Maven multi-modulo ou um projeto com pacotes).
-- Ao extrair servicos: Newman descreve vantagens e custos de multirepo e monorepo. Num time pequeno, monorepo com builds independentes por pasta (pipeline disparado por caminho alterado) costuma ser o mais simples; nao amarre todos os servicos em um build unico, pois isso destroi o deploy independente.
-- Cada servico extraido tem seu proprio pipeline e pode ir para producao sozinho.
+## Repository
+- Modular monolith phase: a **monorepo** is natural (one multi-module Gradle/Maven build, or a project with packages).
+- When extracting services: Newman describes the advantages and costs of multirepo and monorepo. In a small team, a monorepo with independent builds per folder (pipeline triggered by changed path) is usually the simplest. Do not tie all services to a single build, since that destroys independent deployment.
+- Each extracted service has its own pipeline and can go to production on its own.
 
-## Saida
-Arquivo de pipeline (ex.: `.github/workflows/<servico>.yml`) com estagios acima, filtros de caminho e cache de dependencias.
+## Output
+Pipeline file (e.g. `.github/workflows/<service>.yml`) with the stages above, path filters and dependency cache.

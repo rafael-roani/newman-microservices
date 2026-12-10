@@ -1,32 +1,32 @@
 ---
 name: ms-event-storming
-description: "Conduz uma sessao de Event Storming guiada (por texto) para descobrir eventos de dominio, comandos, agregados e bounded contexts de uma funcionalidade ou produto. Use quando o usuario estiver comecando um modulo de nicho, nao souber como dividir o dominio, ou pedir para 'mapear o fluxo de negocio'."
+description: "Runs a guided (text-based) Event Storming session to discover domain events, commands, aggregates and bounded contexts of a feature or product. Use when the user is starting a niche module, does not know how to split the domain, or asks to 'map the business flow'."
 ---
 
-# Event Storming guiado
+# Guided Event Storming
 
-Base: cap. 2, "Event Storming" (p. 86-88).
+Base: ch. 2, "Event Storming" (p. 86-88).
 
-## Como conduzir (em texto, com o usuario)
-1. **Eventos de dominio**: peca ao usuario (ou extraia da descricao) os fatos relevantes no passado: `AssinaturaCriada`, `PagamentoRecusado`. Liste em ordem temporal. Nao discuta tecnologia.
-2. **Comandos**: para cada evento, o que o causou (`CriarAssinatura`) e quem dispara (usuario, sistema, agendamento, outro evento).
-3. **Agregados**: agrupe comandos/eventos pela entidade que garante as regras (`Assinatura`).
-4. **Politicas**: "quando X acontecer, faca Y" (`Quando PagamentoRecusado -> NotificarCliente`). Viram listeners.
-5. **Bounded contexts**: circule grupos de agregados com linguagem e donos comuns.
-6. **Pontos quentes**: marque duvidas, regras desconhecidas, conflitos de termo.
+## How to run it (in text, with the user)
+1. **Domain events**: ask the user (or extract from the description) the relevant facts in the past tense: `SubscriptionCreated`, `PaymentDeclined`. List them in time order. Do not discuss technology.
+2. **Commands**: for each event, what caused it (`CreateSubscription`) and who triggers it (user, system, schedule, another event).
+3. **Aggregates**: group commands/events by the entity that guarantees the rules (`Subscription`).
+4. **Policies**: "when X happens, do Y" (`When PaymentDeclined -> NotifyCustomer`). They become listeners.
+5. **Bounded contexts**: circle groups of aggregates that share language and owners.
+6. **Hot spots**: mark doubts, unknown rules, term conflicts.
 
-## Formato de saida
+## Output format
 ```
-## Linha do tempo
-1. [Comando] CriarAssinatura (usuario) -> [Agregado] Assinatura -> [Evento] AssinaturaCriada
-2. [Politica] Quando AssinaturaCriada -> GerarPrimeiraCobranca (modulo Faturamento)
+## Timeline
+1. [Command] CreateSubscription (user) -> [Aggregate] Subscription -> [Event] SubscriptionCreated
+2. [Policy] When SubscriptionCreated -> GenerateFirstCharge (module Billing)
 ...
-## Contextos propostos
-- Assinaturas: Assinatura, Plano
-- Faturamento: Cobranca, Fatura
-## Pontos em aberto
+## Proposed contexts
+- Subscriptions: Subscription, Plan
+- Billing: Charge, Invoice
+## Open points
 - ...
 ```
-Depois, converta: contextos -> modulos (`ms-monolito-modular-spring`), politicas -> `@ApplicationModuleListener`, eventos que cruzam contextos -> eventos publicos versionados (`ms-eventos-dominio`).
+Then convert: contexts -> modules (`ms-modular-monolith-spring`), policies -> `@ApplicationModuleListener`, events that cross contexts -> public, versioned events (`ms-domain-events`).
 
-Nao invente regras de negocio: o que o usuario nao informou vira ponto em aberto.
+Do not invent business rules: anything the user did not state becomes an open point.

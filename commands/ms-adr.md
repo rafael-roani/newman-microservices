@@ -1,9 +1,9 @@
 ---
-description: "Registra uma decisao de arquitetura (ADR) no formato do projeto"
-argument-hint: "<titulo da decisao>"
+description: "Records an architecture decision (ADR) in the project's format"
+argument-hint: "<decision title>"
 ---
 
-Crie um ADR para: $ARGUMENTS
-1. Descubra o proximo numero em `docs/adr/` (crie a pasta se nao existir).
-2. Use o template `docs/adr/0000-template.md` se existir; senao: Titulo, Status (proposto/aceito/substituido), Data, Contexto, Decisao, Alternativas consideradas (com pros e contras), Consequencias, Referencias (skills `ms-*` e paginas do livro relacionadas).
-3. Pergunte ao usuario o que faltar de contexto; nao invente motivacoes de negocio.
+Create an ADR for: $ARGUMENTS
+1. Find the next number in `docs/adr/` (create the folder if it does not exist).
+2. Use the template `docs/adr/0000-template.md` if it exists; otherwise: Title, Status (proposed/accepted/superseded), Date, Context, Decision, Alternatives considered (with pros and cons), Consequences, References (related `ms-*` skills and book pages).
+3. Ask the user for any missing context; do not invent business motivations.

@@ -1,36 +1,36 @@
 ---
 name: ms-api-rest-spring
-description: "Desenha e implementa APIs HTTP/REST entre servicos e para clientes com Spring Boot seguindo os principios de Newman: interface explicita, agnostica de tecnologia, simples para o consumidor, sem vazar implementacao. Use sempre que o usuario criar controller, endpoint, cliente HTTP (RestClient/Feign), definir payloads ou erros de API."
+description: "Designs and implements HTTP/REST APIs between services and for clients with Spring Boot following Newman's principles: explicit interface, technology-agnostic, simple for the consumer, without leaking implementation. Use whenever the user creates a controller, endpoint, HTTP client (RestClient/Feign), or defines payloads or API errors."
 ---
 
-# APIs REST com Spring
+# REST APIs with Spring
 
-Base: cap. 5, "Looking for the Ideal Technology" (p. 158-160) e "REST" (p. 165-172); comparacao com RPC (p. 161) e GraphQL (p. 172).
+Base: ch. 5, "Looking for the Ideal Technology" (p. 158-160) and "REST" (p. 165-172); comparison with RPC (p. 161) and GraphQL (p. 172).
 
-## Principios
-1. Facilite compatibilidade retroativa (adicionar sem quebrar).
-2. Interface explicita: contrato OpenAPI gerado ou escrito, publicado junto ao servico.
-3. Agnostica de tecnologia: nada de tipos Java/serializacao Java no contrato; JSON com tipos simples.
-4. Simples para o consumidor: recursos com nomes do dominio, erros previsiveis.
-5. Esconde a implementacao: DTOs proprios, nunca entidades.
+## Principles
+1. Favor backward compatibility (adding without breaking).
+2. Explicit interface: OpenAPI contract, generated or written, published alongside the service.
+3. Technology-agnostic: no Java types or Java serialization in the contract; JSON with simple types.
+4. Simple for the consumer: resources named after the domain, predictable errors.
+5. Hide the implementation: own DTOs, never entities.
 
-## Padrao de implementacao
-- Controllers finos; regra no servico de aplicacao do modulo.
-- DTOs de entrada/saida como `record` com Bean Validation.
-- Erros com `ProblemDetail` (RFC 9457) via `@RestControllerAdvice`; codigos de erro de negocio estaveis em um campo proprio.
-- Paginacao explicita; nunca retornar `Page<Entity>`.
-- Versao no caminho (`/v1/`) so quando houver quebra inevitavel; ver `ms-evolucao-contratos`.
-- Operacoes que criam recursos aceitam `Idempotency-Key` (`ms-idempotencia`).
+## Implementation pattern
+- Thin controllers; rules live in the module's application service.
+- Input and output DTOs as `record` with Bean Validation.
+- Errors with `ProblemDetail` (RFC 9457) via `@RestControllerAdvice`; stable business error codes in a dedicated field.
+- Explicit pagination; never return `Page<Entity>`.
+- Version in the path (`/v1/`) only when a breaking change is unavoidable; see `ms-contract-evolution`.
+- Operations that create resources accept `Idempotency-Key` (`ms-idempotency`).
 
-## Clientes entre servicos
+## Clients between services
 ```java
 @Bean @LoadBalanced RestClient.Builder lbRestClientBuilder() { return RestClient.builder(); }
 
-@Bean RestClient faturamentoClient(@LoadBalanced RestClient.Builder b) {
-    return b.baseUrl("http://faturamento-service").build();   // nome registrado no Eureka
+@Bean RestClient billingClient(@LoadBalanced RestClient.Builder b) {
+    return b.baseUrl("http://billing-service").build();   // name registered in Eureka
 }
 ```
-Sempre com timeouts configurados e Resilience4j em volta (`ms-resiliencia`). OpenFeign tambem serve; mantenha o cliente em pacote `internal` do consumidor e traduza para o modelo local (anticorrupcao).
+Always with timeouts configured and Resilience4j around it (`ms-resilience`). OpenFeign also works; keep the client in the consumer's `internal` package and translate to the local model (anticorruption layer).
 
-## Quando nao usar REST
-Chamadas internas de altissimo volume com contrato forte podem usar gRPC; agregacao para telas usa BFF ou GraphQL (`ms-ui-bff`), nao o gateway.
+## When not to use REST
+High-volume internal calls with a strong contract may use gRPC; aggregation for screens uses a BFF or GraphQL (`ms-ui-bff`), not the gateway.

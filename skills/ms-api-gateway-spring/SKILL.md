@@ -1,42 +1,42 @@
 ---
 name: ms-api-gateway-spring
-description: "Configura o Spring Cloud Gateway como porta de entrada (norte-sul) com rotas via Eureka, autenticacao na borda, rate limit e CORS, evitando os maus usos descritos por Newman (agregacao, logica de negocio, reescrita de protocolo, trafego leste-oeste). Use sempre que o usuario falar em gateway, rotas, borda, entrada da API, CORS, rate limit ou strangler fig na borda."
+description: "Configures Spring Cloud Gateway as the entry point (north-south) with routes via Eureka, authentication at the edge, rate limiting and CORS, avoiding the misuses Newman describes (aggregation, business logic, protocol rewriting, east-west traffic). Use whenever the user mentions gateway, routes, edge, API entry point, CORS, rate limit or strangler fig at the edge."
 ---
 
-# API Gateway com Spring Cloud Gateway
+# API Gateway with Spring Cloud Gateway
 
-Base: cap. 5, "Service Meshes and API Gateways" (p. 207-217). O gateway serve o trafego norte-sul (de fora para dentro): mapear requisicoes externas para servicos, autenticacao, chaves de API, rate limit, logs. Newman alerta contra gateways que fazem demais: agregacao de chamadas com logica condicional, reescrita de protocolo e uso para chamadas internas entre servicos. Agregacao para telas vai para BFF/GraphQL (cap. 14); processo de negocio vai para saga (cap. 6).
+Base: ch. 5, "Service Meshes and API Gateways" (p. 207-217). The gateway serves north-south traffic (from outside in): mapping external requests to services, authentication, API keys, rate limiting, logs. Newman warns against gateways that do too much: aggregating calls with conditional logic, protocol rewriting, and use for internal calls between services. Aggregation for screens goes to BFF/GraphQL (ch. 14); business processes go to a saga (ch. 6).
 
-## Artefato e propriedades (versoes recentes)
-A partir do Spring Cloud 2025.0 os nomes mudaram:
-- reativo: `spring-cloud-starter-gateway-server-webflux`, propriedades em `spring.cloud.gateway.server.webflux.*`
-- servlet: `spring-cloud-starter-gateway-server-webmvc`, propriedades em `spring.cloud.gateway.server.webmvc.*`
-Tutoriais antigos com `spring.cloud.gateway.routes` nao funcionam mais nessas versoes (a propriedade simplesmente nao e aplicada). Confira na documentacao da versao usada.
+## Artifact and properties (recent versions)
+From Spring Cloud 2025.0 the names changed:
+- reactive: `spring-cloud-starter-gateway-server-webflux`, properties under `spring.cloud.gateway.server.webflux.*`
+- servlet: `spring-cloud-starter-gateway-server-webmvc`, properties under `spring.cloud.gateway.server.webmvc.*`
+Old tutorials with `spring.cloud.gateway.routes` no longer work in these versions (the property is simply not applied). Check the documentation for the version in use.
 
-## Exemplo (webflux + Eureka)
+## Example (webflux + Eureka)
 ```yaml
 spring:
   application.name: gateway
   cloud.gateway.server.webflux:
     routes:
-      - id: notificacoes
-        uri: lb://notificacoes-service
-        predicates: [ Path=/api/notificacoes/** ]
-      - id: monolito
-        uri: lb://saas-monolito
-        predicates: [ Path=/api/** ]       # rota padrao por ultimo (strangler fig)
+      - id: notifications
+        uri: lb://notifications-service
+        predicates: [ Path=/api/notifications/** ]
+      - id: monolith
+        uri: lb://saas-monolith
+        predicates: [ Path=/api/** ]       # default route last (strangler fig)
 ```
-A ordem importa: rotas especificas antes da rota geral do monolito.
+The order matters: specific routes before the monolith's general route.
 
-## Responsabilidades permitidas
-- Roteamento e strangler fig.
-- Validacao do token (OAuth2 Resource Server) e propagacao do JWT para baixo (`ms-autenticacao-autorizacao`).
-- Rate limit, CORS (so no gateway, para evitar header duplicado), limites de tamanho, IDs de correlacao/trace.
+## Allowed responsibilities
+- Routing and strangler fig.
+- Token validation (OAuth2 Resource Server) and propagating the JWT downstream (`ms-authn-authz`).
+- Rate limiting, CORS (only at the gateway, to avoid duplicate headers), size limits, correlation/trace IDs.
 
-## Proibido no gateway
-- Chamar varios servicos e montar resposta com regra de negocio.
-- Regras especificas de um servico (o comportamento do gateway deve ser generico).
-- Ser caminho obrigatorio para chamadas servico-a-servico.
+## Forbidden at the gateway
+- Calling several services and assembling a response with business rules.
+- Rules specific to one service (gateway behaviour must be generic).
+- Being the mandatory path for service-to-service calls.
 
-## Operacao
-Gateway e ponto unico de falha: duas ou mais instancias, health checks, timeouts por rota, metricas por rota.
+## Operation
+The gateway is a single point of failure: two or more instances, health checks, per-route timeouts, per-route metrics.

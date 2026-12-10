@@ -1,30 +1,30 @@
 ---
 name: ms-cache
-description: "Projeta cache em Spring (Caffeine, Redis, HTTP caching) para desempenho, escala e robustez: onde cachear (cliente, servidor, requisicao), invalidacao (TTL, eventos), frescor e riscos. Use sempre que o usuario adicionar @Cacheable, Redis, cache HTTP, ou quiser reduzir chamadas/latencia entre servicos."
+description: "Designs caching in Spring (Caffeine, Redis, HTTP caching) for performance, scale and robustness: where to cache (client, server, request), invalidation (TTL, events), freshness and risks. Use whenever the user adds @Cacheable, Redis, HTTP cache, or wants to reduce calls/latency between services."
 ---
 
 # Cache
 
-Base: cap. 13, "Caching" (p. 539-556): cache para desempenho, escala e robustez; onde cachear; invalidacao (TTL, notificacao, write-through, write-behind); a regra de ouro; frescor x otimizacao; envenenamento de cache.
+Base: ch. 13, "Caching" (p. 539-556): caching for performance, scale and robustness; where to cache; invalidation (TTL, notification, write-through, write-behind); the golden rule; freshness vs. optimization; cache poisoning.
 
-## Regra de ouro (Newman)
-Cache no menor numero de lugares possivel. Cada camada de cache adiciona atraso de frescor e dificulta entender por que um dado esta velho.
+## Golden rule (Newman)
+Cache in as few places as possible. Each cache layer adds freshness delay and makes it harder to understand why a piece of data is stale.
 
-## Onde
-- **No cliente** (consumidor guarda resposta do servico remoto): reduz chamadas de rede e da robustez se o produtor cair. Spring Cache + Caffeine local, com TTL.
-- **No servidor** (produtor guarda resultado caro): invisivel para consumidores; bom para calculos e consultas pesadas.
-- **Por requisicao**: memoizar dentro de uma requisicao para evitar repetir a mesma chamada.
-- **Compartilhado (Redis)**: quando varias instancias precisam do mesmo cache; cuidado para nao virar acoplamento comum entre servicos (cada servico com seu namespace).
+## Where
+- **On the client** (the consumer keeps the remote service's response): reduces network calls and gives robustness if the producer goes down. Spring Cache + local Caffeine, with TTL.
+- **On the server** (the producer keeps an expensive result): invisible to consumers; good for heavy calculations and queries.
+- **Per request**: memoize within a request to avoid repeating the same call.
+- **Shared (Redis)**: when several instances need the same cache. Careful not to turn it into common coupling between services (each service has its own namespace).
 
-## Invalidacao
-- TTL: simples; defina pelo quanto de atraso o negocio tolera (`ms-cap-consistencia`).
-- Por evento: listener de `ProdutoAlterado` remove/atualiza a chave; mais fresco, mais complexo.
-- HTTP: `Cache-Control`, `ETag`/`If-None-Match` para consumidores HTTP.
+## Invalidation
+- TTL: simple; define it by how much delay the business tolerates (`ms-cap-consistency`).
+- By event: a listener for `ProductChanged` removes or updates the key; fresher, more complex.
+- HTTP: `Cache-Control`, `ETag`/`If-None-Match` for HTTP consumers.
 
-## Cuidados
-- Nunca cachear dado por usuario/tenant com chave sem usuario/tenant (vazamento entre clientes).
-- Envenenamento: um `Cache-Control` errado pode deixar respostas antigas presas em caches que voce nao controla; revise cabecalhos.
-- Cache nao substitui consertar consulta lenta.
+## Cautions
+- Never cache per-user or per-tenant data under a key without the user/tenant (leaks between clients).
+- Poisoning: a wrong `Cache-Control` can keep old responses stuck in caches you do not control; review headers.
+- Caching does not replace fixing a slow query.
 
-## Saida
-Para cada cache: o que, onde, chave (incluindo tenant), TTL/invalidacao, tamanho maximo e metrica de hit rate.
+## Output
+For each cache: what, where, key (including tenant), TTL/invalidation, maximum size and hit-rate metric.

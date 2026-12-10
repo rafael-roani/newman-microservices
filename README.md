@@ -1,140 +1,140 @@
 # newman-microservices
 
-Plugin para Claude Code com **37 skills, 7 agentes e 10 comandos** que transformam as ideias de *Building Microservices* (2a ed., Sam Newman) em orientacoes praticas para **Java + Spring Boot**.
+Claude Code plugin with **37 skills, 7 agents and 10 commands** that turn the ideas of *Building Microservices* (2nd ed., Sam Newman) into practical guidance for **Java + Spring Boot**.
 
-Arquitetura alvo: **monolito modular com Spring Modulith** (modulos genericos como identidade, seguranca e notificacoes + modulos de nicho plugaveis), preparado para extrair microsservicos aos poucos, com **Eureka** para descoberta e **Spring Cloud Gateway** na borda.
+Target architecture: **modular monolith with Spring Modulith** (generic modules such as identity, security and notifications, plus pluggable niche modules), prepared to extract microservices gradually, with **Eureka** for discovery and **Spring Cloud Gateway** at the edge.
 
-> As skills sao resumos e orientacoes escritos para este projeto, com referencia de capitulo e pagina da 2a edicao para consulta. Elas nao substituem o livro.
+> The skills are summaries and guidance written for this project, with a chapter and page reference to the 2nd edition for consultation. They do not replace the book.
 >
-> Projeto nao oficial, sem afiliacao com Sam Newman ou com a O'Reilly Media.
+> Unofficial project, not affiliated with Sam Newman or O'Reilly Media.
 
-## Instalacao
+## Installation
 
-### Opcao A: copiar para o projeto (mais simples)
-Na raiz do seu projeto:
+### Option A: copy into the project (simplest)
+From your project root:
 ```bash
 mkdir -p .claude
 cp -r newman-microservices/skills   .claude/skills
 cp -r newman-microservices/agents   .claude/agents
 cp -r newman-microservices/commands .claude/commands
-cp newman-microservices/extras/templates/CLAUDE.md ./CLAUDE.md   # edite os modulos
+cp newman-microservices/extras/templates/CLAUDE.md ./CLAUDE.md   # edit the modules
 ```
 
-### Opcao B: como plugin (GitHub)
-No Claude Code:
+### Option B: as a plugin (GitHub)
+In Claude Code:
 ```
 /plugin marketplace add rafael-roani/newman-microservices
 /plugin install newman-microservices@newman-microservices
 ```
-Como plugin, os comandos e skills ficam com o prefixo do plugin (`newman-microservices:ms-...`).
+As a plugin, the commands and skills get the plugin prefix (`newman-microservices:ms-...`).
 
-Todos os nomes comecam com `ms-` para nao colidir com comandos de outros plugins que voce ja usa.
+All names start with `ms-` so they do not collide with commands from other plugins you already use.
 
-## Primeiros passos sugeridos
-1. Copie `extras/templates/CLAUDE.md` para a raiz do projeto e preencha a tabela de modulos.
-2. `/ms-event-storming <dominio do primeiro modulo de nicho>`
-3. `/ms-novo-modulo identidade generico` (e os demais genericos)
-4. Garanta o teste `ModularityTests` no CI.
-5. Quando houver motivo para o segundo deployable: `/ms-avaliar-extracao <modulo>` e depois `/ms-setup-discovery-gateway`.
+## Suggested first steps
+1. Copy `extras/templates/CLAUDE.md` to the project root and fill in the modules table.
+2. `/ms-event-storming <domain of the first niche module>`
+3. `/ms-new-module identity generic` (and the other generic modules)
+4. Make sure the `ModularityTests` test runs in CI.
+5. When there is a reason for a second deployable: `/ms-assess-extraction <module>`, then `/ms-setup-discovery-gateway`.
 
-## Comandos
-| Comando | O que faz |
+## Commands
+| Command | What it does |
 | --- | --- |
-| `/ms-novo-modulo` | Cria modulo generico ou de nicho no padrao Spring Modulith |
-| `/ms-event-storming` | Event Storming guiado para descobrir contextos e agregados |
-| `/ms-revisar-fronteiras` | Audita acoplamentos entre modulos |
-| `/ms-avaliar-extracao` | Decide se um modulo vira servico e gera o plano |
-| `/ms-setup-discovery-gateway` | Gera discovery-server (Eureka), gateway e docker-compose |
-| `/ms-nova-saga` | Projeta e implementa uma saga |
-| `/ms-mudar-contrato` | Planeja mudanca de API/evento sem quebrar consumidores |
-| `/ms-revisao-producao` | Checklist de prontidao para producao |
-| `/ms-adr` | Registra decisao de arquitetura |
-| `/ms-observabilidade-setup` | Logs, metricas, tracing e alertas |
+| `/ms-new-module` | Creates a generic or niche module in the Spring Modulith pattern |
+| `/ms-event-storming` | Guided Event Storming to discover contexts and aggregates |
+| `/ms-review-boundaries` | Audits couplings between modules |
+| `/ms-assess-extraction` | Decides whether a module becomes a service and generates the plan |
+| `/ms-setup-discovery-gateway` | Generates discovery-server (Eureka), gateway and docker-compose |
+| `/ms-new-saga` | Designs and implements a saga |
+| `/ms-change-contract` | Plans an API or event change without breaking consumers |
+| `/ms-production-review` | Production-readiness checklist |
+| `/ms-adr` | Records an architecture decision |
+| `/ms-observability-setup` | Logs, metrics, tracing and alerts |
 
-## Agentes
-| Agente | Papel |
+## Agents
+| Agent | Role |
 | --- | --- |
-| `ms-arquiteto` | Decisoes de arquitetura; orquestra as skills |
-| `ms-revisor-fronteiras` | Encontra violacoes de fronteira (somente leitura) |
-| `ms-revisor-contratos` | Detecta quebras de contrato em APIs e eventos |
-| `ms-especialista-sagas` | Projeta e revisa sagas |
-| `ms-revisor-resiliencia` | Audita timeouts, retries, circuit breakers |
-| `ms-revisor-seguranca` | Audita autenticacao, autorizacao, multi-tenant e segredos |
-| `ms-planejador-extracao` | Planeja extracao com strangler fig |
+| `ms-architect` | Architecture decisions; orchestrates the skills |
+| `ms-boundary-reviewer` | Finds boundary violations (read-only) |
+| `ms-contract-reviewer` | Detects contract breaks in APIs and events |
+| `ms-saga-specialist` | Designs and reviews sagas |
+| `ms-resilience-reviewer` | Audits timeouts, retries and circuit breakers |
+| `ms-security-reviewer` | Audits authentication, authorization, multi-tenancy and secrets |
+| `ms-extraction-planner` | Plans an extraction with strangler fig |
 
 ## Skills
 
-### Fundamentos e fronteiras (cap. 1, 2, 15)
+### Foundations and boundaries (ch. 1, 2, 15)
 
-- `ms-decidir-microsservicos`: Decide se uma funcionalidade, modulo ou o sistema inteiro deve virar microsservico, continuar no monolito modular ou esperar.
-- `ms-monolito-modular-spring`: Estrutura e mantem o monolito modular em Java/Spring Boot com Spring Modulith (pacotes por modulo, API publica x internal, eventos entre modulos, schema por modulo, testes de verificacao).
-- `ms-information-hiding`: Aplica ocultacao de informacao (information hiding) ao desenhar a API publica de um modulo ou servico: o que expor, o que esconder, DTOs x entidades, contratos estaveis.
-- `ms-acoplamento-coesao`: Diagnostica e corrige acoplamento entre modulos/servicos usando a classificacao de Newman (dominio, pass-through, comum, de conteudo) e avalia coesao.
-- `ms-ddd-bounded-contexts`: Modela o dominio com DDD 'na medida' (linguagem ubiqua, agregados, bounded contexts) e mapeia contextos para modulos/servicos Spring.
-- `ms-event-storming`: Conduz uma sessao de Event Storming guiada (por texto) para descobrir eventos de dominio, comandos, agregados e bounded contexts de uma funcionalidade ou produto.
-- `ms-fronteiras-alternativas`: Avalia criterios alternativos ao dominio para tracar fronteiras de modulos/servicos: volatilidade, dados (sensibilidade/LGPD), tecnologia e organizacao.
-- `ms-modulos-plugaveis`: Projeta modulos genericos reutilizaveis (usuarios/identidade, seguranca, notificacoes) e modulos de nicho plugaveis que se comunicam entre si, com pontos de extensao em Spring, sem cair em framework interno inchado.
+- `ms-decide-microservices`: Decides whether a feature, module or the whole system should become a microservice, stay in the modular monolith, or wait.
+- `ms-modular-monolith-spring`: Structures and maintains the modular monolith in Java/Spring Boot with Spring Modulith (packages per module, public API vs internal, events between modules, one schema per module, verification tests).
+- `ms-information-hiding`: Applies information hiding when designing the public API of a module or service: what to expose, what to hide, DTOs vs entities, stable contracts.
+- `ms-coupling-cohesion`: Diagnoses and fixes coupling between modules/services using Newman's classification (domain, pass-through, common, content) and assesses cohesion.
+- `ms-ddd-bounded-contexts`: Models the domain with DDD "as needed" (ubiquitous language, aggregates, bounded contexts) and maps contexts to Spring modules/services.
+- `ms-event-storming`: Runs a guided (text-based) Event Storming session to discover the domain events, commands, aggregates and bounded contexts of a feature or product.
+- `ms-alternative-boundaries`: Evaluates criteria other than the domain for drawing module/service boundaries: volatility, data (sensitivity, data protection law (GDPR/LGPD)), technology and organization.
+- `ms-pluggable-modules`: Designs reusable generic modules (users/identity, security, notifications) and pluggable niche modules that communicate with each other, with Spring extension points, without growing into a bloated internal framework.
 
-### Quebrar o monolito e dados (cap. 3)
+### Breaking up the monolith and data (ch. 3)
 
-- `ms-extrair-modulo`: Planeja e executa a extracao incremental de um modulo do monolito modular para um microsservico Spring Boot (strangler fig, parallel run, feature toggle, codigo primeiro x dados primeiro).
-- `ms-decompor-dados`: Separa dados por modulo/servico: schema proprio, remocao de joins e FKs cruzadas, integridade sem FK, transacoes que atravessam modulos e banco de relatorios.
+- `ms-extract-module`: Plans and executes the incremental extraction of a module from the modular monolith into a Spring Boot microservice (strangler fig, parallel run, feature toggle, code first vs data first).
+- `ms-data-decomposition`: Separates data by module/service: own schema, removal of cross-module joins and FKs, integrity without FKs, transactions that cross modules, and the reporting database.
 
-### Comunicacao (cap. 4 e 5)
+### Communication (ch. 4 and 5)
 
-- `ms-estilos-comunicacao`: Escolhe o estilo de comunicacao entre modulos/servicos: sincrono bloqueante, assincrono nao bloqueante, request-response, orientado a eventos ou dados comuns.
-- `ms-eventos-dominio`: Desenha e implementa eventos de dominio entre modulos/servicos: conteudo do evento (completo x so ID), nomes, versionamento, publicacao confiavel com Spring Modulith e externalizacao para Kafka/RabbitMQ.
-- `ms-api-rest-spring`: Desenha e implementa APIs HTTP/REST entre servicos e para clientes com Spring Boot seguindo os principios de Newman: interface explicita, agnostica de tecnologia, simples para o consumidor, sem vazar implementacao.
-- `ms-evolucao-contratos`: Evolui contratos de APIs e eventos sem quebrar consumidores: mudancas de expansao, tolerant reader, deteccao de quebras no CI, coexistencia de versoes, emular a interface antiga e rastrear uso.
-- `ms-reuso-codigo-libs`: Decide o que pode ser compartilhado entre modulos/servicos como biblioteca e o que deve ser duplicado, evitando o acoplamento causado por DRY excessivo.
-- `ms-service-discovery-eureka`: Configura descoberta de servicos com Spring Cloud Netflix Eureka (servidor, clientes, health, chamadas via load balancer) e decide quando ela e necessaria.
-- `ms-api-gateway-spring`: Configura o Spring Cloud Gateway como porta de entrada (norte-sul) com rotas via Eureka, autenticacao na borda, rate limit e CORS, evitando os maus usos descritos por Newman (agregacao, logica de negocio, reescrita de protocolo, trafego leste-oeste).
-- `ms-schemas-documentacao`: Define e mantem schemas e documentacao de servicos: OpenAPI para HTTP, AsyncAPI/classes versionadas para eventos, verificacao de contrato no CI e um catalogo de servicos para humanos.
+- `ms-communication-styles`: Chooses the communication style between modules/services: synchronous blocking, asynchronous non-blocking, request-response, event-driven or shared data.
+- `ms-domain-events`: Designs and implements domain events between modules/services: event content (full vs ID only), names, versioning, reliable publication with Spring Modulith, and externalization to Kafka/RabbitMQ.
+- `ms-api-rest-spring`: Designs and implements HTTP/REST APIs between services and for clients with Spring Boot, following Newman's principles: explicit interface, technology-agnostic, simple for the consumer, without leaking implementation.
+- `ms-contract-evolution`: Evolves API and event contracts without breaking consumers: expansion changes, tolerant reader, breaking-change detection in CI, coexistence of versions, emulating the old interface and tracking usage.
+- `ms-code-reuse-libs`: Decides what can be shared between modules/services as a library and what should be duplicated, avoiding the coupling caused by excessive DRY.
+- `ms-service-discovery-eureka`: Configures service discovery with Spring Cloud Netflix Eureka (server, clients, health, calls through the load balancer) and decides when it is needed.
+- `ms-api-gateway-spring`: Configures Spring Cloud Gateway as the entry point (north-south) with routes via Eureka, authentication at the edge, rate limiting and CORS, avoiding the misuses described by Newman (aggregation, business logic, protocol rewriting, east-west traffic).
+- `ms-schemas-documentation`: Defines and maintains service schemas and documentation: OpenAPI for HTTP, AsyncAPI or versioned classes for events, contract verification in CI, and a service catalog for humans.
 
-### Workflow (cap. 6)
+### Workflow (ch. 6)
 
-- `ms-sagas`: Modela e implementa sagas (orquestradas ou coreografadas) para processos de negocio que atravessam modulos/servicos, com compensacoes e tratamento de falhas, em vez de transacoes distribuidas.
-- `ms-idempotencia`: Torna endpoints, comandos e consumidores de eventos idempotentes (Idempotency-Key, deduplicacao por eventId, operacoes naturalmente idempotentes) para permitir retentativas seguras.
+- `ms-sagas`: Models and implements sagas (orchestrated or choreographed) for business processes that cross modules/services, with compensations and failure handling, instead of distributed transactions.
+- `ms-idempotency`: Makes endpoints, commands and event consumers idempotent (Idempotency-Key, deduplication by eventId, naturally idempotent operations) so that retries are safe.
 
-### Build, deploy e entrega (cap. 7 e 8)
+### Build, deploy and delivery (ch. 7 and 8)
 
-- `ms-build-pipeline`: Configura integracao continua e pipeline de entrega para o monolito modular e para servicos extraidos: trunk-based, um artefato por build promovido entre ambientes, estrategia de repositorio (monorepo x multirepo) e builds por modulo.
-- `ms-deploy-containers`: Define como implantar o monolito e os servicos: execucao isolada, containers Docker, infraestrutura como codigo, deploy sem downtime, gestao de estado desejado e quando (nao) usar Kubernetes, FaaS ou PaaS.
-- `ms-progressive-delivery`: Separa deploy de release com feature toggles, canary, blue-green e parallel run em Spring.
+- `ms-build-pipeline`: Sets up continuous integration and a delivery pipeline for the modular monolith and for extracted services: trunk-based development, one artifact per build promoted across environments, repository strategy (monorepo vs multirepo) and per-module builds.
+- `ms-deploy-containers`: Defines how to deploy the monolith and services: isolated execution, Docker containers, infrastructure as code, zero-downtime deployment, desired-state management, and when (not) to use Kubernetes, FaaS or PaaS.
+- `ms-progressive-delivery`: Separates deploy from release with feature toggles, canary, blue-green and parallel run in Spring.
 
-### Testes (cap. 9)
+### Testing (ch. 9)
 
-- `ms-estrategia-testes`: Define a estrategia de testes para monolito modular e microsservicos: testes de unidade, de modulo/servico com Testcontainers e WireMock, poucos testes ponta a ponta, testes em producao e testes nao funcionais.
-- `ms-contract-testing`: Implementa testes de contrato dirigidos pelo consumidor (CDC) entre servicos Spring com Spring Cloud Contract ou Pact, inclusive para mensagens.
+- `ms-testing-strategy`: Defines the testing strategy for modular monoliths and microservices: unit tests, module/service tests with Testcontainers and WireMock, few end-to-end tests, testing in production and non-functional tests.
+- `ms-contract-testing`: Implements consumer-driven contract (CDC) tests between Spring services with Spring Cloud Contract or Pact, including for messages.
 
-### Observabilidade e seguranca (cap. 10 e 11)
+### Observability and security (ch. 10 and 11)
 
-- `ms-observabilidade`: Implementa observabilidade em Spring Boot: logs estruturados agregados com correlacao, metricas Micrometer, tracing distribuido (Micrometer Tracing/OpenTelemetry), SLOs, alertas e monitoramento semantico.
-- `ms-seguranca`: Aplica os principios de seguranca de Newman a modulos e servicos Spring: menor privilegio, defesa em profundidade, automacao, gestao de credenciais e segredos, patching, backups, confianca implicita x zero trust e protecao de dados em transito e em repouso (incluindo LGPD).
-- `ms-autenticacao-autorizacao`: Implementa autenticacao e autorizacao em monolito modular e microsservicos Spring: SSO com provedor OIDC, validacao de JWT no gateway e nos servicos (Spring Security Resource Server), propagacao do token, autorizacao fina descentralizada e prevencao do 'confused deputy'.
+- `ms-observability`: Implements observability in Spring Boot: structured logs aggregated with correlation, Micrometer metrics, distributed tracing (Micrometer Tracing/OpenTelemetry), SLOs, alerts and semantic monitoring.
+- `ms-security`: Applies Newman's security principles to Spring modules and services: least privilege, defense in depth, automation, credential and secret management, patching, backups, implicit trust vs zero trust, and protection of data in transit and at rest (including GDPR/LGPD).
+- `ms-authn-authz`: Implements authentication and authorization in modular monoliths and Spring microservices: SSO with an OIDC provider, JWT validation at the gateway and in the services (Spring Security Resource Server), token propagation, decentralized fine-grained authorization, and prevention of the "confused deputy".
 
-### Resiliencia e escala (cap. 12 e 13)
+### Resilience and scale (ch. 12 and 13)
 
-- `ms-resiliencia`: Aplica padroes de estabilidade com Resilience4j/Spring: timeouts, retries com backoff, bulkheads, circuit breakers, isolamento, redundancia e degradacao graciosa de funcionalidade.
-- `ms-cap-consistencia`: Decide entre consistencia e disponibilidade (CAP) por funcionalidade quando ha dados replicados ou distribuidos entre modulos/servicos, e define onde aceitar consistencia eventual.
-- `ms-chaos-engineering`: Planeja game days e experimentos de caos controlados para validar resiliencia de servicos Spring, e conduz postmortems sem culpa.
-- `ms-escala`: Escolhe como escalar um modulo/servico pelos quatro eixos de Newman: vertical, duplicacao horizontal, particionamento de dados e decomposicao funcional, comecando pelo mais simples.
-- `ms-cache`: Projeta cache em Spring (Caffeine, Redis, HTTP caching) para desempenho, escala e robustez: onde cachear (cliente, servidor, requisicao), invalidacao (TTL, eventos), frescor e riscos.
+- `ms-resilience`: Applies stability patterns with Resilience4j/Spring: timeouts, retries with backoff, bulkheads, circuit breakers, isolation, redundancy and graceful degradation of functionality.
+- `ms-cap-consistency`: Decides between consistency and availability (CAP) per feature when data is replicated or distributed across modules/services, and defines where eventual consistency is acceptable.
+- `ms-chaos-engineering`: Plans game days and controlled chaos experiments to validate the resilience of Spring services, and runs blameless postmortems.
+- `ms-scaling`: Chooses how to scale a module/service along Newman's four axes: vertical, horizontal duplication, data partitioning and functional decomposition, starting with the simplest.
+- `ms-cache`: Designs caching in Spring (Caffeine, Redis, HTTP caching) for performance, scale and robustness: where to cache (client, server, request), invalidation (TTL, events), freshness and risks.
 
-### Pessoas e arquitetura (cap. 14 a 16 e posfacio)
+### People and architecture (ch. 14 to 16 and afterword)
 
-- `ms-ui-bff`: Organiza a camada de interface e sua integracao com servicos: backend for frontend (BFF), gateway agregador central (e por que evitar), GraphQL, micro frontends e decomposicao por pagina/widget.
-- `ms-ownership-conway`: Alinha arquitetura e organizacao: Lei de Conway, times alinhados a fluxo, propriedade forte x coletiva, plataforma interna, servicos compartilhados e codigo aberto interno.
-- `ms-arquiteto-evolutivo`: Aplica a visao de arquiteto evolutivo: metas estrategicas, principios e praticas, padroes minimos obrigatorios (monitoramento, interfaces, seguranca arquitetural), governanca por caminho pavimentado (exemplares e template de servico), divida tecnica e excecoes, registrando decisoes em ADRs.
-- `ms-checklist-servico`: Checklist de prontidao para criar um novo modulo ou colocar um servico extraido em producao, cobrindo todos os temas do livro (fronteira, dados, contratos, comunicacao, testes, build, deploy, observabilidade, seguranca, resiliencia, dono).
+- `ms-ui-bff`: Organizes the interface layer and its integration with services: backend for frontend (BFF), central aggregating gateway (and why to avoid it), GraphQL, micro frontends, and decomposition by page/widget.
+- `ms-ownership-conway`: Aligns architecture and organization: Conway's Law, teams aligned to flow, strong vs collective ownership, internal platform, shared services and internal open source.
+- `ms-evolutionary-architect`: Applies the evolutionary architect's view: strategic goals, principles and practices, mandatory minimum standards (monitoring, interfaces, architectural security), governance through a paved road (exemplars and service template), technical debt and exceptions, recording decisions in ADRs.
+- `ms-service-checklist`: Readiness checklist for creating a new module or putting an extracted service into production, covering all topics of the book (boundary, data, contracts, communication, testing, build, deploy, observability, security, resilience, owner).
 
 ## Extras
-- `extras/templates/CLAUDE.md`: regras do projeto para o Claude.
-- `extras/templates/adr-0000-template.md`: copie para `docs/adr/`.
-- `extras/templates/servicos.md`: catalogo de modulos/servicos (`docs/servicos.md`).
-- `extras/hooks/`: hook opcional que avisa o Claude quando um arquivo Java importa `.internal.` de outro modulo. Para ativar como plugin, mova a pasta para `hooks/` na raiz do plugin. Precisa de `bash` (no Windows, Git Bash). O teste `ApplicationModules.verify()` continua sendo a verificacao oficial.
+- `extras/templates/CLAUDE.md`: project rules for Claude.
+- `extras/templates/adr-0000-template.md`: copy to `docs/adr/`.
+- `extras/templates/services.md`: catalog of modules/services (`docs/services.md`).
+- `extras/hooks/`: optional hook that warns Claude when a Java file imports `.internal.` from another module. To enable it as a plugin, move the folder to `hooks/` at the plugin root. Requires `bash` (on Windows, Git Bash). The `ApplicationModules.verify()` test remains the official check.
 
-## Observacoes tecnicas
-- Eureka faz descoberta; o gateway e o Spring Cloud Gateway. Em Kubernetes, a descoberta nativa pode dispensar o Eureka.
-- A partir do Spring Cloud 2025.0, o gateway usa `spring-cloud-starter-gateway-server-webflux` (ou `-webmvc`) e propriedades em `spring.cloud.gateway.server.webflux.*`.
-- Verifique versoes compativeis de Spring Boot, Spring Cloud e Spring Modulith antes de gerar codigo.
+## Technical notes
+- Eureka does discovery; the gateway is Spring Cloud Gateway. On Kubernetes, native discovery may make Eureka unnecessary.
+- From Spring Cloud 2025.0, the gateway uses `spring-cloud-starter-gateway-server-webflux` (or `-webmvc`) and properties under `spring.cloud.gateway.server.webflux.*`.
+- Check compatible versions of Spring Boot, Spring Cloud and Spring Modulith before generating code.

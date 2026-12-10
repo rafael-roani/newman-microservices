@@ -1,9 +1,9 @@
 ---
-description: "Conduz um Event Storming guiado para descobrir eventos, agregados e bounded contexts"
-argument-hint: "<funcionalidade ou dominio>"
+description: "Runs a guided Event Storming to discover events, aggregates and bounded contexts"
+argument-hint: "<feature or domain>"
 ---
 
-Conduza um Event Storming sobre: $ARGUMENTS
+Run an Event Storming on: $ARGUMENTS
 
-Siga a skill `ms-event-storming`. Faca perguntas ao usuario em blocos curtos (no maximo 5 por vez). Nao invente regras de negocio: registre como ponto em aberto.
-Ao final, salve o resultado em `docs/dominio/<tema>-event-storming.md` e proponha o mapeamento para modulos (`ms-ddd-bounded-contexts`).
+Follow the `ms-event-storming` skill. Ask the user questions in short blocks (at most 5 at a time). Do not invent business rules: record them as open points.
+At the end, save the result to `docs/domain/<topic>-event-storming.md` and propose the mapping to modules (`ms-ddd-bounded-contexts`).

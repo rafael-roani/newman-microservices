@@ -1,25 +1,25 @@
 ---
 name: ms-progressive-delivery
-description: "Separa deploy de release com feature toggles, canary, blue-green e parallel run em Spring. Use sempre que o usuario quiser liberar funcionalidade aos poucos, testar em producao com seguranca, ativar modulo por cliente/tenant, ou reduzir risco de um deploy."
+description: "Separates deploy from release with feature toggles, canary, blue-green and parallel run in Spring. Use whenever the user wants to release functionality gradually, test in production safely, enable a module per client/tenant, or reduce the risk of a deploy."
 ---
 
-# Entrega progressiva
+# Progressive delivery
 
-Base: cap. 8, "Progressive Delivery" (p. 341-346): separar deploy de release, feature toggles, canary e parallel run; cap. 3 (p. 111-112) para o uso dessas tecnicas na migracao.
+Base: ch. 8, "Progressive Delivery" (p. 341-346): separating deploy from release, feature toggles, canary and parallel run; ch. 3 (p. 111-112) for the use of these techniques in migration.
 
-## Separe deploy de release
-Codigo pode estar em producao desligado. Ligar e uma decisao de negocio, reversivel sem novo deploy.
+## Separate deploy from release
+Code can be in production switched off. Turning it on is a business decision, reversible without a new deploy.
 
-## Feature toggles em Spring
-- Simples: `@ConditionalOnProperty` para ligar modulos inteiros (exige restart).
-- Em tempo de execucao e por tenant: biblioteca de flags (ex.: Togglz, Unleash, OpenFeature) consultada no ponto de decisao.
-- Toda flag tem dono e data para remover; flag esquecida vira divida tecnica.
+## Feature toggles in Spring
+- Simple: `@ConditionalOnProperty` to enable whole modules (requires restart).
+- At runtime and per tenant: a flag library (e.g. Togglz, Unleash, OpenFeature) queried at the decision point.
+- Every flag has an owner and a date to be removed; a forgotten flag becomes technical debt.
 
 ## Canary
-Mande uma fracao do trafego para a versao nova (pesos por rota no Spring Cloud Gateway com o predicado `Weight`, ou pelo orquestrador) e compare erros/latencia antes de aumentar. Defina antes o criterio de rollback.
+Send a fraction of traffic to the new version (weights per route in Spring Cloud Gateway with the `Weight` predicate, or via the orchestrator) and compare errors/latency before increasing. Define the rollback criterion beforehand.
 
 ## Parallel run
-Execute implementacao antiga e nova com a mesma entrada, sirva a antiga e compare resultados (log/metrica de divergencia). Ideal para regras criticas (calculo fiscal, cobranca) e para validar um modulo extraido.
+Run the old and new implementation with the same input, serve the old one and compare results (divergence log/metric). Ideal for critical rules (tax calculation, billing) and for validating an extracted module.
 
-## Saida
-Plano de release: flag/peso, etapas (1% -> 10% -> 50% -> 100%), metricas observadas em cada etapa, criterio de avanco e de rollback.
+## Output
+Release plan: flag/weight, steps (1% -> 10% -> 50% -> 100%), metrics observed at each step, criterion to advance and criterion to roll back.

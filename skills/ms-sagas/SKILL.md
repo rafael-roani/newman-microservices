@@ -1,36 +1,36 @@
 ---
 name: ms-sagas
-description: "Modela e implementa sagas (orquestradas ou coreografadas) para processos de negocio que atravessam modulos/servicos, com compensacoes e tratamento de falhas, em vez de transacoes distribuidas. Use sempre que uma operacao precisar alterar dados de mais de um modulo/servico, quando o usuario falar em transacao distribuida, 2PC, rollback entre servicos, fluxo de pedido/pagamento/assinatura, ou compensacao."
+description: "Models and implements sagas (orchestrated or choreographed) for business processes that cross modules/services, with compensations and failure handling, instead of distributed transactions. Use whenever an operation must change data in more than one module/service, when the user talks about distributed transactions, 2PC, rollback across services, order/payment/subscription flows, or compensation."
 ---
 
 # Sagas
 
-Base: cap. 6, "Workflow" (p. 223-248): limites das transacoes ACID ao separar dados, por que evitar two-phase commit, sagas, modos de falha (recuperacao para frente e para tras), compensacao, orquestracao x coreografia.
+Base: ch. 6, "Workflow" (p. 223-248): limits of ACID transactions when data is split, why to avoid two-phase commit, sagas, failure modes (forward and backward recovery), compensation, orchestration x choreography.
 
-## Regra
-Nao use 2PC/XA entre servicos. Um processo que atravessa dominios e uma **saga**: sequencia de transacoes locais, cada uma em um unico modulo/servico, com acoes de compensacao para desfazer semanticamente o que ja foi feito.
+## Rule
+Do not use 2PC/XA between services. A process that crosses domains is a **saga**: a sequence of local transactions, each in a single module/service, with compensating actions to semantically undo what was already done.
 
-## Desenhe antes de codar
-1. Liste os passos, o dono de cada um e a transacao local.
-2. Para cada passo: compensacao (ex.: `ReservarEstoque` -> `LiberarEstoque`). Compensacao e acao de negocio nova, nao rollback; pode ser imperfeita (e-mail ja enviado nao volta, envia-se outro).
-3. Coloque os passos com maior chance de falha **o mais cedo possivel**, e os irreversiveis (cobrar, enviar) o mais tarde possivel.
-4. Decida por passo: recuperacao para tras (compensar) ou para frente (tentar de novo ate dar certo).
-5. Defina o estado da saga visivel ao usuario (`PENDENTE`, `CONFIRMADA`, `CANCELADA`).
+## Design before coding
+1. List the steps, the owner of each one and the local transaction.
+2. For each step: a compensation (e.g. `ReserveStock` -> `ReleaseStock`). A compensation is a new business action, not a rollback; it may be imperfect (an email already sent does not come back, another one is sent).
+3. Place the steps most likely to fail **as early as possible**, and the irreversible ones (charge, send) as late as possible.
+4. Decide per step: backward recovery (compensate) or forward recovery (retry until it succeeds).
+5. Define the saga state visible to the user (`PENDING`, `CONFIRMED`, `CANCELLED`).
 
-## Orquestrada x coreografada
-| | Orquestrada | Coreografada |
+## Orchestrated x choreographed
+| | Orchestrated | Choreographed |
 | --- | --- | --- |
-| Como | Um orquestrador manda comandos e acompanha o estado | Cada participante reage a eventos e publica os seus |
-| Vantagem | Fluxo explicito, facil de entender e monitorar | Menor acoplamento, sem ponto central |
-| Risco | Orquestrador vira "deus" com logica dos outros | Fluxo implicito, dificil de saber o estado |
-| Use quando | Fluxo com muitos passos, um dono claro | Poucos passos, times/modulos independentes |
-Para coreografia, gere um ID de correlacao e projete o estado da saga a partir dos eventos para conseguir responder "onde parou?".
+| How | An orchestrator sends commands and tracks the state | Each participant reacts to events and publishes its own |
+| Advantage | Explicit flow, easy to understand and monitor | Lower coupling, no central point |
+| Risk | Orchestrator becomes a "god" with the logic of the others | Implicit flow, hard to know the state |
+| Use when | Flow with many steps, one clear owner | Few steps, independent teams/modules |
+For choreography, generate a correlation ID and project the saga state from the events so you can answer "where did it stop?".
 
-## Em Spring (este projeto)
-- Orquestrador = servico de aplicacao no modulo dono do processo, com entidade `SagaXxx` persistida (estado + passo atual), avancando por `@ApplicationModuleListener` de respostas/eventos.
-- Coreografia = listeners em cada modulo reagindo a eventos publicos.
-- Cada passo idempotente (`ms-idempotencia`); timeouts para passos que nao respondem, com job que retoma ou compensa sagas paradas.
-- Tracing com o mesmo trace/correlation id do inicio ao fim.
+## In Spring (this project)
+- Orchestrator = application service in the module that owns the process, with a persisted `SagaXxx` entity (state + current step), advancing through `@ApplicationModuleListener` on responses/events.
+- Choreography = listeners in each module reacting to public events.
+- Each step idempotent (`ms-idempotency`); timeouts for steps that do not respond, with a job that resumes or compensates stalled sagas.
+- Tracing with the same trace/correlation id from start to end.
 
-## Saida
-Tabela de passos: `passo | dono | transacao local | evento/comando | compensacao | recuperacao (frente/tras)` + diagrama de estados da saga.
+## Output
+Table of steps: `step | owner | local transaction | event/command | compensation | recovery (forward/backward)` + saga state diagram.

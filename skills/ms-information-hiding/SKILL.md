@@ -1,28 +1,28 @@
 ---
 name: ms-information-hiding
-description: "Aplica ocultacao de informacao (information hiding) ao desenhar a API publica de um modulo ou servico: o que expor, o que esconder, DTOs x entidades, contratos estaveis. Use sempre que o usuario criar endpoints, interfaces publicas de modulo, DTOs, eventos, ou perguntar 'devo expor isso?'."
+description: "Applies information hiding when designing the public API of a module or service: what to expose, what to hide, DTOs vs entities, stable contracts. Use whenever the user creates endpoints, public module interfaces, DTOs, events, or asks 'should I expose this?'."
 ---
 
-# Ocultacao de informacao
+# Information hiding
 
-Base: cap. 2, "Information Hiding" (p. 58-60) e cap. 5, "Hide Internal Implementation Detail" (p. 160).
+Base: ch. 2, "Information Hiding" (p. 58-60) and ch. 5, "Hide Internal Implementation Detail" (p. 160).
 
-## Ideia
-Uma fronteira boa esconde o maximo e expoe o minimo. Tudo que fica escondido pode mudar sem coordenar com ninguem; tudo que e exposto vira contrato. Quanto menor o contrato, mais barato evoluir e mais facil extrair o modulo depois.
+## Idea
+A good boundary hides as much as possible and exposes as little as possible. Everything hidden can change without coordinating with anyone; everything exposed becomes a contract. The smaller the contract, the cheaper it is to evolve and the easier it is to extract the module later.
 
-## Checklist ao desenhar a API publica
-1. Comece fechado: tudo em `internal`, e so promova o que um consumidor real precisa hoje.
-2. Exponha comportamento (`aprovarPedido(id)`) em vez de dados crus (`setStatus`).
-3. Nunca exponha entidade JPA, `Repository`, `Page<Entity>` ou enums internos de estado. Use `record` DTOs feitos para o consumidor.
-4. Nao vaze o modelo de banco: nomes de colunas, IDs sequenciais internos se houver alternativa, flags tecnicas.
-5. Prefira IDs opacos (UUID) nas fronteiras.
-6. Um campo a mais no contrato e barato de adicionar e caro de remover; na duvida, deixe fora.
-7. Documente o contrato (OpenAPI para HTTP, AsyncAPI ou classes de evento versionadas).
+## Checklist when designing the public API
+1. Start closed: everything in `internal`, and only promote what a real consumer needs today.
+2. Expose behavior (`approveOrder(id)`) instead of raw data (`setStatus`).
+3. Never expose a JPA entity, a `Repository`, `Page<Entity>` or internal state enums. Use `record` DTOs shaped for the consumer.
+4. Do not leak the database model: column names, internal sequential IDs if an alternative exists, technical flags.
+5. Prefer opaque IDs (UUID) at the boundaries.
+6. One extra field in a contract is cheap to add and expensive to remove; when in doubt, leave it out.
+7. Document the contract (OpenAPI for HTTP, AsyncAPI or versioned event classes).
 
-## Sinais de vazamento
-- Consumidor precisa entender regra interna para usar a API.
-- Mudanca interna exigiu mudar outro modulo.
-- DTO publico espelha a entidade campo a campo.
+## Signs of a leak
+- A consumer needs to understand internal rules to use the API.
+- An internal change forced a change in another module.
+- A public DTO mirrors the entity field by field.
 
-## Saida esperada
-Ao propor uma API, liste: operacoes expostas, DTOs (com campos), eventos publicados, e o que deliberadamente ficou escondido.
+## Expected output
+When proposing an API, list: exposed operations, DTOs (with fields), published events, and what was deliberately hidden.

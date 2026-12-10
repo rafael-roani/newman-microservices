@@ -1,31 +1,31 @@
 ---
 name: ms-deploy-containers
-description: "Define como implantar o monolito e os servicos: execucao isolada, containers Docker, infraestrutura como codigo, deploy sem downtime, gestao de estado desejado e quando (nao) usar Kubernetes, FaaS ou PaaS. Use sempre que o usuario falar em Docker, docker-compose, Kubernetes, deploy, ambientes, hospedagem ou infraestrutura."
+description: "Defines how to deploy the monolith and the services: isolated execution, Docker containers, infrastructure as code, zero-downtime deployment, desired-state management and when (not) to use Kubernetes, FaaS or PaaS. Use whenever the user mentions Docker, docker-compose, Kubernetes, deployment, environments, hosting or infrastructure."
 ---
 
 # Deploy
 
-Base: cap. 8 (p. 276-346): de logico para fisico (instancias, banco, ambientes), principios (execucao isolada, automacao, IaC, zero downtime, estado desejado), opcoes de deploy e a discussao sobre Kubernetes.
+Base: ch. 8 (p. 276-346): from logical to physical (instances, database, environments), principles (isolated execution, automation, IaC, zero downtime, desired state), deployment options and the discussion on Kubernetes.
 
-## Principios aplicados
-- **Isolamento**: um servico por container; sem dois servicos dividindo processo ou banco.
-- **Automacao total**: nenhum passo manual de deploy.
-- **IaC**: compose/Helm/Terraform versionados no repositorio.
-- **Zero downtime**: rolling update com readiness probe (Actuator `/actuator/health/readiness`), graceful shutdown (`server.shutdown=graceful`), migracoes de banco retrocompativeis (expandir antes, contrair depois).
-- **Estado desejado**: a plataforma garante N instancias saudaveis; voce declara, ela converge.
+## Applied principles
+- **Isolation**: one service per container; no two services sharing a process or a database.
+- **Full automation**: no manual deployment step.
+- **IaC**: compose/Helm/Terraform versioned in the repository.
+- **Zero downtime**: rolling update with a readiness probe (Actuator `/actuator/health/readiness`), graceful shutdown (`server.shutdown=graceful`), backward-compatible database migrations (expand before, contract after).
+- **Desired state**: the platform keeps N healthy instances; you declare, it converges.
 
-## Imagens Spring
-- `./mvnw spring-boot:build-image` (Buildpacks) ou Dockerfile em camadas com JRE enxuto.
-- Configuracao por variaveis de ambiente; nada de segredo na imagem.
-- Limites de memoria coerentes com a JVM (`-XX:MaxRAMPercentage`).
+## Spring images
+- `./mvnw spring-boot:build-image` (Buildpacks) or a layered Dockerfile with a slim JRE.
+- Configuration through environment variables; no secrets in the image.
+- Memory limits consistent with the JVM (`-XX:MaxRAMPercentage`).
 
-## Escolha de plataforma
-- Monolito + poucos servicos, time pequeno: Docker Compose em VM ou PaaS gerenciado ja resolve. Newman alerta que Kubernetes tem custo alto de operacao; para poucas pecas, prefira plataforma gerenciada.
-- Em Kubernetes: discovery e load balancing nativos (Service), o que torna Eureka opcional (`ms-service-discovery-eureka`); ainda precisa de gateway/ingress na borda.
-- FaaS: bom para tarefas pontuais e de carga irregular (ex.: processamento de upload), nao para o nucleo.
+## Choosing a platform
+- Monolith + a few services, small team: Docker Compose on a VM or a managed PaaS already solves it. Newman warns that Kubernetes has a high operating cost; for a few pieces, prefer a managed platform.
+- On Kubernetes: discovery and load balancing are native (Service), which makes Eureka optional (`ms-service-discovery-eureka`); you still need a gateway/ingress at the edge.
+- FaaS: good for one-off tasks and irregular load (e.g. upload processing), not for the core.
 
-## Banco por ambiente
-Cada servico com seu banco/schema em todos os ambientes; dados de teste por migracao/seed, nunca copia de producao com dados pessoais.
+## Database per environment
+Each service with its own database/schema in every environment; test data via migration/seed, never a copy of production with personal data.
 
-## Saida
-`docker-compose.yml` (local) e manifesto do ambiente alvo com: servicos, healthchecks, variaveis, dependencias, recursos.
+## Output
+`docker-compose.yml` (local) and a manifest for the target environment with: services, healthchecks, variables, dependencies, resources.

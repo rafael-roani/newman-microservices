@@ -1,20 +1,20 @@
-# NNNN - <Titulo da decisao>
+# NNNN - <Decision title>
 
-- Status: proposto | aceito | substituido por NNNN
-- Data: AAAA-MM-DD
+- Status: proposed | accepted | superseded by NNNN
+- Date: YYYY-MM-DD
 
-## Contexto
-Qual problema ou forca motivou a decisao? Qual meta estrategica ela atende?
+## Context
+Which problem or force motivated the decision? Which strategic goal does it serve?
 
-## Decisao
-O que foi decidido, de forma direta.
+## Decision
+What was decided, stated directly.
 
-## Alternativas consideradas
-| Alternativa | Pros | Contras |
+## Alternatives considered
+| Alternative | Pros | Cons |
 | --- | --- | --- |
 
-## Consequencias
-O que fica mais facil, o que fica mais dificil, riscos e o que monitorar.
+## Consequences
+What becomes easier, what becomes harder, the risks, and what to monitor.
 
-## Referencias
-Skills `ms-*` relacionadas e paginas de *Building Microservices* (2a ed.).
+## References
+Related `ms-*` skills and pages of *Building Microservices* (2nd ed.).

@@ -1,29 +1,29 @@
 ---
 name: ms-contract-testing
-description: "Implementa testes de contrato dirigidos pelo consumidor (CDC) entre servicos Spring com Spring Cloud Contract ou Pact, inclusive para mensagens. Use sempre que dois servicos se integrarem, quando o usuario quiser substituir testes E2E, garantir que uma mudanca de API nao quebra consumidores, ou falar em Pact/contratos."
+description: "Implements consumer-driven contract tests (CDC) between Spring services with Spring Cloud Contract or Pact, including for messages. Use whenever two services integrate, when the user wants to replace E2E tests, ensure an API change does not break consumers, or talks about Pact or contracts."
 ---
 
-# Testes de contrato (CDC)
+# Contract tests (CDC)
 
-Base: cap. 9, "Contract Tests and Consumer-Driven Contracts (CDCs)" (p. 369-373). Newman cita Pact (multi-linguagem, com broker para versoes) e Spring Cloud Contract (adequado em ecossistema somente JVM).
+Base: ch. 9, "Contract Tests and Consumer-Driven Contracts (CDCs)" (p. 369-373). Newman cites Pact (multi-language, with a broker for versions) and Spring Cloud Contract (suitable in a JVM-only ecosystem).
 
-## Ideia
-O consumidor declara o que espera do produtor; o produtor roda essas expectativas no proprio CI. Quebrou o contrato de alguem -> o build do produtor falha antes do deploy, sem precisar subir os dois juntos.
+## Idea
+The consumer declares what it expects from the producer; the producer runs these expectations in its own CI. If it breaks someone's contract, the producer's build fails before deployment, without needing to run both together.
 
-## Qual ferramenta
-- Tudo em Java/Spring: **Spring Cloud Contract** e direto (contratos em Groovy/YAML no produtor, stubs publicados para o consumidor via Stub Runner).
-- Front-end ou outra linguagem consumindo a API: **Pact** + Pact Broker (com `can-i-deploy` no pipeline).
+## Which tool
+- All Java/Spring: **Spring Cloud Contract** is direct (contracts in Groovy/YAML in the producer, stubs published to the consumer via Stub Runner).
+- Front-end or another language consuming the API: **Pact** + Pact Broker (with `can-i-deploy` in the pipeline).
 
-## Fluxo com Spring Cloud Contract
-1. Consumidor e produtor combinam o contrato (PR no repositorio do produtor).
-2. Produtor: plugin gera testes a partir do contrato; uma classe base configura o contexto com dados de exemplo.
-3. Produtor publica o jar de stubs.
-4. Consumidor testa seu cliente HTTP contra o stub (`@AutoConfigureStubRunner`).
-5. Mensageria: contratos de mensagem validam o evento publicado (topico/fila e payload).
+## Flow with Spring Cloud Contract
+1. Consumer and producer agree on the contract (PR in the producer's repository).
+2. Producer: plugin generates tests from the contract; a base class configures the context with sample data.
+3. Producer publishes the stubs jar.
+4. Consumer tests its HTTP client against the stub (`@AutoConfigureStubRunner`).
+5. Messaging: message contracts validate the published event (topic/queue and payload).
 
-## Regras
-- Contrato cobre o que o consumidor usa, nao o payload inteiro (tolerant reader).
-- Contrato quebrado nao se "atualiza para passar" sem falar com o consumidor (`ms-evolucao-contratos`).
+## Rules
+- The contract covers what the consumer uses, not the whole payload (tolerant reader).
+- A broken contract is not "updated to pass" without talking to the consumer (`ms-contract-evolution`).
 
-## Saida
-Contratos (arquivos), classe base do produtor, teste do consumidor com stub, e passo no pipeline.
+## Output
+Contracts (files), producer base class, consumer test with stub, and pipeline step.
